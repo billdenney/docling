@@ -585,6 +585,19 @@ class ConvertDocumentsOptions(BaseModel):
         ),
     ] = False
 
+    md_traverse_pictures: Annotated[
+        bool,
+        Field(
+            description=(
+                "Whether to include the text inside pictures in the markdown "
+                "output, such as the labels of a chart or the OCR text of a "
+                "scanned page that the layout model detects as one picture. When "
+                "False (default), only the picture itself is exported."
+            ),
+            examples=[False],
+        ),
+    ] = False
+
     chunking_options: Annotated[
         Optional[ChunkingOptionType],
         Field(
