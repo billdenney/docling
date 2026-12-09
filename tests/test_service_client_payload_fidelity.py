@@ -248,6 +248,21 @@ def test_pipeline_is_only_sent_when_set(client, recorder, pipeline, expected):
     assert _submitted_options(recorder).get("pipeline") == expected
 
 
+def test_md_traverse_pictures_is_off_by_default_and_reaches_the_server(
+    client, recorder
+):
+    """The server reads this option when it exports markdown."""
+    assert ConvertDocumentsOptions().md_traverse_pictures is False
+
+    client.submit(
+        SOURCE,
+        options=ConvertDocumentsOptions(md_traverse_pictures=True),
+        target=InBodyTarget(),
+    )
+
+    assert _submitted_options(recorder)["md_traverse_pictures"] is True
+
+
 # -- the file-upload route uses a different encoder ----------------------
 
 
